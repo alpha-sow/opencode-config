@@ -5,3 +5,4 @@ bun.lock
 .gitignore
 service.json
 cli.json
+/commands
