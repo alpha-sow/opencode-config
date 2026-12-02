@@ -162,15 +162,6 @@
         },
         "disabled": false
       },
-      "sonar": {
-        "type": "remote",
-        "url": "{env:SONARQUBE_MCP_URL}",
-        "oauth": false,
-        "headers": {
-          "Authorization": "Bearer {env:SONARQUBE_TOKEN}"
-        },
-        "disabled": true
-      },
       "repomix": {
         "type": "local",
         "command": ["npx", "-y", "repomix", "--mcp"],
