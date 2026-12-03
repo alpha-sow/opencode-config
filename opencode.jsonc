@@ -21,7 +21,6 @@
   "update": "auto",
   "share": "disabled",
   "permissions": [
-    { "action": "*", "resource": "*", "effect": "allow" },
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
     { "action": "shell", "resource": "rm -rf /", "effect": "deny" },
@@ -73,6 +72,7 @@
         }
       },
       "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" }
       ]
@@ -87,8 +87,8 @@
         }
       },
       "permissions": [
-        { "action": "edit", "resource": "*", "effect": "allow" },
-        { "action": "shell", "resource": "*", "effect": "allow" }
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "allow" }
       ]
     },
     "explorer": {
@@ -101,8 +101,9 @@
         }
       },
       "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "shell", "resource": "*", "effect": "allow" }
+        { "action": "shell", "resource": "*", "effect": "deny" }
       ]
     },
     "reviewer": {
@@ -115,8 +116,9 @@
         }
       },
       "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "shell", "resource": "*", "effect": "allow" }
+        { "action": "shell", "resource": "*", "effect": "deny" }
       ]
     },
     "title": {
@@ -210,7 +212,7 @@
     "{env:HOME}/opencode-v2-lsp-support",
     "@tarquinen/opencode-dcp@3.2.0",
     "@slkiser/opencode-quota@6.0.0",
-    "@dietrichgebert/ponytail@5.1.0",
+    "@dietrichgebert/ponytail@5.3.3",
     "opencode-wakatime@1.4.0"
   ],
   "providers": {
