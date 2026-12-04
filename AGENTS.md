@@ -11,9 +11,11 @@
 
 **Primary agents permitted to delegate:** Select the smallest applicable workflow, collect reports, pass context, and deliver the final summary. Honor explicit invocations of `@explorer` / `/explorer`, `@planner` / `/planner`, `@coder` / `/coder`, and `@reviewer` / `/reviewer`, subject to permissions.
 
+**Orchestrator = read-only in the workspace.** Any authorized workspace change belongs to `@coder` from the first edit, even for a one-line fix, a documentation update, or a follow-up correction. Do not edit by any route, including patch, shell, scripts, formatters, or generators. The user's authorization to make a change authorizes delegation, not direct editing by the orchestrator. If `@coder` is unavailable or blocked, report the blocker; do not take over.
+
 | Need | Workflow |
 |---|---|
-| Explanation, documentation question, simple check, or small standalone example | Handle directly |
+| Explanation, documentation question, read-only check, or standalone example in chat | Handle directly without changing files |
 | Targeted change or debugging with known context | `@coder` |
 | Change that requires repository discovery | `@explorer` → `@coder` |
 | Complex, high-risk change | `@explorer` → `@planner` → `@coder` → `@reviewer` |
@@ -21,7 +23,7 @@
 
 Add `@planner` when meaningful design, migration, or contract decisions must precede implementation. Add `@reviewer` when the user requests a review or when risk warrants an independent check, such as for authentication, payments, data migrations, concurrency, or major regressions. Skip exploration or planning when the supplied context makes that step unnecessary. Every arrow requires an explicit handoff (§ 4).
 
-**Agents instructed not to delegate:** Perform the permitted steps directly. If permissions block a step, report the blocker rather than working around it. In `plan` mode, do not launch subagents; if the next step requires a different mode, tell the user which mode to select. Do not describe a self-check as an independent review.
+**Agents explicitly assigned to work directly rather than orchestrate:** Perform the permitted steps directly. If permissions block a step, report the blocker rather than working around it. In `plan` mode, do not launch subagents; if the next step requires a different mode, tell the user which mode to select. Do not describe a self-check as an independent review.
 
 ## 3. Roles and ownership
 
@@ -32,7 +34,7 @@ Add `@planner` when meaningful design, migration, or contract decisions must pre
 | `@coder` | File changes, tests, validation, and fixes, including after review. | Changes and tests, commands actually run, results, acceptance criteria met or not verified, and blockers. |
 | `@reviewer` | Review the actual changes and the adequacy of validation without editing files. | Verdict, confirmed findings ranked by severity with evidence and expected corrections, verified criteria, and residual risks. Separate optional suggestions from defects. |
 
-- In delegated workflows, the orchestrator assigns repository discovery to `@explorer`. It may read a known file for a simple check. After delegation, its checks remain targeted and read-only: a diff, a command result, or a specific acceptance criterion.
+- The orchestrator assigns repository discovery to `@explorer` when needed. Its own checks stay targeted and read-only throughout: a known file, a diff, a command result, or a specific acceptance criterion.
 - `@coder` retains implementation ownership until the task ends, including tests, build or lint failures, validation failures, and review fixes. The orchestrator does not make follow-up edits or turn review findings into patches.
 - Do one broad exploration pass per task. Later stages reuse the supplied facts and limit reads, searches, and tests to their own responsibilities. Do not re-index, retrace, or repack the repository to recover context already available.
 
@@ -60,7 +62,7 @@ Before calling the next agent, verify that it can act without guessing or repeat
 
 ## 5. Safe actions and progress tracking
 
-- Edit files only when the user explicitly authorizes a change. A request for diagnosis or review alone permits necessary inspection, not editing.
+- Edit files only when the user explicitly authorizes a change and your role permits editing (§ 2). A request for diagnosis or review alone permits necessary inspection, not editing.
 - Run only commands necessary for the requested work and permitted by the active mode.
 - Obtain explicit confirmation before destructive or irreversible actions, or whenever in doubt. Examples include `git reset --hard`, `git clean -fd`, `rm -rf`, force-pushing, deleting branches or data, and destructive migrations.
 - Before non-trivial implementation, use `todowrite` to create a short, verifiable plan that includes validation. Mark steps in progress when started and complete only when done. Update the full list only when it changes; do not duplicate it in chat. Report outstanding blockers.
