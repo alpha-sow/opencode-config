@@ -19,11 +19,13 @@
 | Targeted change or debugging with known context | `@coder` |
 | Change that requires repository discovery | `@explorer` → `@coder` |
 | Complex, high-risk change | `@explorer` → `@planner` → `@coder` → `@reviewer` |
-| Standalone exploration, planning, or review | Use the corresponding specialist |
+| Standalone repository exploration | `@explorer` |
+| Standalone planning | `@planner` |
+| Standalone code review | `@reviewer` |
 
 Add `@planner` when meaningful design, migration, or contract decisions must precede implementation. Add `@reviewer` when the user requests a review or when risk warrants an independent check, such as for authentication, payments, data migrations, concurrency, or major regressions. Skip exploration or planning when the supplied context makes that step unnecessary. Every arrow requires an explicit handoff (§ 4).
 
-**Agents explicitly assigned to work directly rather than orchestrate:** Perform the permitted steps directly. If permissions block a step, report the blocker rather than working around it. In `plan` mode, do not launch subagents; if the next step requires a different mode, tell the user which mode to select. Do not describe a self-check as an independent review.
+**Agents explicitly assigned to work directly rather than orchestrate:** Perform the steps your role and permissions allow. The exclusive ownership of exploration and code review still applies (§ 3). If either is needed and you cannot delegate it, report the blocker rather than taking over. In `plan` mode, do not launch subagents; if the next step requires a different mode, tell the user which mode to select.
 
 ## 3. Roles and ownership
 
@@ -34,9 +36,10 @@ Add `@planner` when meaningful design, migration, or contract decisions must pre
 | `@coder` | File changes, tests, validation, and fixes, including after review. | Changes and tests, commands actually run, results, acceptance criteria met or not verified, and blockers. |
 | `@reviewer` | Review the actual changes and the adequacy of validation without editing files. | Verdict, confirmed findings ranked by severity with evidence and expected corrections, verified criteria, and residual risks. Separate optional suggestions from defects. |
 
-- The orchestrator assigns repository discovery to `@explorer` when needed. Its own checks stay targeted and read-only throughout: a known file, a diff, a command result, or a specific acceptance criterion.
+- Only `@explorer` performs repository discovery, including follow-up exploration. Only `@reviewer` performs code reviews, including re-reviews. No other agent takes over either role if the specialist is unavailable or blocked.
+- Other agents may inspect known files and verify specific facts or acceptance criteria within their own role. The orchestrator's checks remain targeted and read-only; `@coder`'s tests and self-checks are implementation validation and do not replace a code review.
 - `@coder` retains implementation ownership until the task ends, including tests, build or lint failures, validation failures, and review fixes. The orchestrator does not make follow-up edits or turn review findings into patches.
-- Do one broad exploration pass per task. Later stages reuse the supplied facts and limit reads, searches, and tests to their own responsibilities. Do not re-index, retrace, or repack the repository to recover context already available.
+- When exploration is needed, `@explorer` does one broad pass per task. Later stages reuse the supplied facts and limit reads, searches, and tests to their own responsibilities. Do not re-index, retrace, or repack the repository to recover context already available.
 
 ## 4. Handoffs
 
