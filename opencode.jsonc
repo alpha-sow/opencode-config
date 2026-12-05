@@ -127,19 +127,6 @@
   },
   "mcp": {
     "servers": {
-       "redmine": {
-        "type": "local",
-        "command": [
-          "{env:HOME}/redmine-mcp/.venv/bin/python",
-          "{env:HOME}/redmine-mcp/server.py"
-        ],
-        "disabled": true
-      },
-      "rydmike-flex_color_scheme_docs": {
-        "type": "remote",
-        "url": "https://docs.flexcolorscheme.com/mcp",
-        "disabled": true
-      },
       "intellij-idea": {
         "type": "remote",
         "disabled": true,
