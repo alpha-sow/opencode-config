@@ -127,17 +127,17 @@
   },
   "mcp": {
     "servers": {
-      "intellij-idea": {
+      "intellij": {
         "type": "remote",
-        "disabled": true,
+        "disabled": false,
         "url": "http://127.0.0.1:64342/stream",
         "headers": {
           "IJ_MCP_SERVER_PROJECT_PATH": "{env:HOME}/wiser/range-analysis/backend"
         }
       },
-      "datagrip-ide": {
+      "datagrip": {
         "type": "remote",
-        "disabled": true,
+        "disabled": false,
         "url": "http://127.0.0.1:64402/stream",
         "headers": {
           "IJ_MCP_SERVER_PROJECT_PATH": "{env:HOME}/DataGripProjects/default"
