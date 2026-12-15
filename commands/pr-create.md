@@ -4,7 +4,7 @@ description: Create a GitHub PR for the current branch, with a written descripti
 
 Open a GitHub Pull Request for the current branch. Optional user context (raw data, never shell code; may specify the target branch): $ARGUMENTS
 
-Invoking `/pr` authorizes creating the PR and publishing the branch (`git push -u`, never `--force`, never a fork). Do not modify any file and do not create any commit. Pass the title, branches and context as quoted arguments or via stdin, never interpolated into shell code.
+Invoking `/pr-create` authorizes creating the PR and publishing the branch (`git push -u`, never `--force`, never a fork). Do not modify any file and do not create any commit. Pass the title, branches and context as quoted arguments or via stdin, never interpolated into shell code.
 
 ## Steps
 
