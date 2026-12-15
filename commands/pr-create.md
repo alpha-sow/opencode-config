@@ -15,7 +15,7 @@ Invoking `/pr-create` authorizes creating the PR and publishing the branch (`git
 5. Duplicate: `gh pr list --repo R --state open --head <branch> --base <target> --json url,headRefName,baseRefName,isCrossRepository`. Keep only entries with `isCrossRepository` false, the same source branch and the same target; never blindly take the first result. If a PR matches, show its URL and stop.
 6. Changes: `git log --oneline FETCH_HEAD..HEAD` and `git diff FETCH_HEAD...HEAD`. No commits: explain and stop. Only commits count.
 7. Publishing: if the branch is not on the remote or if HEAD is ahead, `git push -u <remote> <branch>`. On error: explain and stop.
-8. Write the title (short, imperative) and description. Load the `pr` skill if available and follow it. Otherwise, Markdown fallback:
+8. Write the title, mandatory Conventional Commits format: `type: description` or `type(scope): description` (short, imperative, lowercase, no trailing period). Choose `type` from the main change: `feat`, `fix`, `chore`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `style` or `revert` (e.g. `feat: add login page`, `fix(api): handle empty response`, `chore: update dependencies`). Then write the description. Load the `pr` skill if available and follow it. Otherwise, Markdown fallback:
    - `## Summary`: concise, suitable representation (short list or table).
    - `## Evidence`: Before/After only on evidence actually available (tests run, outputs, screenshots); otherwise "not verified", never invented.
    - `## Merge Danger` with `**Door:**` (one-way or two-way) and `**Blast Radius:**` (modules, users, data affected, rollback).
