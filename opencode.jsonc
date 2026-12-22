@@ -198,7 +198,7 @@
   "plugins": [
     "{env:HOME}/opencode-v2-lsp-support",
     "@tarquinen/opencode-dcp@3.2.0",
-    "@slkiser/opencode-quota@6.0.0",
+    "@slkiser/opencode-quota@6.3.0",
     "@dietrichgebert/ponytail@5.3.3",
     "opencode-wakatime@1.4.0"
   ],
@@ -222,6 +222,8 @@
     "~/.config/opencode/rules/*.md"
   ],
   "provider": {
-    "copilot": {}
+    "copilot": {},
+    // Detected opencode authentication; opencode-quota added this global provider declaration.
+    "opencode": {}
   }
 }
