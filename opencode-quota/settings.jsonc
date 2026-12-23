@@ -8,12 +8,10 @@
   "sidebar": {
     "show": true,
     "sessionTokens": true,
-    "runsOut": false,
+    "runsOut": true,
     "hidden": [
       "quota-providers.custom.openrouter-spend.OpenRouter_Credits",
-      "quota-providers",
-      "openrouter.key",
-      "openrouter"
+      "quota-providers"
     ]
   },
   "toast": {
@@ -42,8 +40,7 @@
       "xai",
       "xiaomi",
       "opencode-go",
-      "ollama-cloud",
-      "custom"
+      "ollama-cloud"
     ],
     "custom": [
       {
@@ -85,8 +82,7 @@
   },
   "collapsed": {
     "hidden": [
-      "quota-providers",
-      "openrouter"
+      "quota-providers"
     ],
     "window": {
       "openai": "five_hour"
